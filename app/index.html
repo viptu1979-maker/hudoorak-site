@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول العملاء — حضورك والمحاسبة</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="sahm-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f3f1ec;--panel:#fff;--ink:#141210;--muted:#6b645b;--line:#e2ddd4;--hr:#0f766e;--acc:#c2410c}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:32px 16px}
+  header{text-align:center;max-width:720px;margin-bottom:28px}
+  header h1{font-size:clamp(26px,5vw,38px);margin:0 0 8px;letter-spacing:-.5px}
+  header p{margin:0;color:var(--muted);font-size:17px;line-height:1.7}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;width:min(900px,100%)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--c)}
+  .card .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .card h2{margin:0;font-size:24px}
+  .card .d{margin:0;color:var(--muted);line-height:1.75;font-size:15px}
+  .card ul{margin:0;padding-inline-start:18px;color:var(--ink);line-height:1.9;font-size:15px}
+  label{font-weight:600;font-size:14px;display:grid;gap:6px}
+  input{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;direction:ltr;text-align:left}
+  input:focus{outline:2px solid var(--c);border-color:transparent}
+  .btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:14px;background:var(--c);color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:block;width:100%}
+  form{display:grid;gap:10px}
+  .btn:hover{filter:brightness(1.07)}
+  .err{color:#b3261e;font-size:14px;min-height:1.2em;margin:-6px 0 0}
+  .sp{flex:1}
+  footer{margin-top:32px;color:var(--muted);font-size:14px;text-align:center;line-height:1.9}
+  footer a{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>بوابة العملاء</h1>
+  <p>اختر البرنامج المشترك فيه. يمكن لمنشأتك الاشتراك في أحدهما أو في كليهما.</p>
+</header>
+<main class="cards">
+  <section class="card" style="--c:var(--hr)">
+    <div class="ic">👥</div>
+    <h2>حضورك</h2>
+    <p class="d">الموارد البشرية والحضور والانصراف</p>
+    <ul><li>الحضور ببصمة الوجه والموقع</li><li>الرواتب والإجازات والسلف</li><li>الإنذارات والتنبيهات والوثائق</li></ul>
+    <div class="sp"></div>
+    <form id="hrf">
+      <label>كود الشركة<input id="code" placeholder="مثال: cafe-yanbu" autocomplete="organization" autocapitalize="off" spellcheck="false" required></label>
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit">دخول حضورك</button>
+    </form>
+  </section>
+  <section class="card" style="--c:var(--acc)">
+    <div class="ic">📒</div>
+    <h2>المحاسبة ونقطة البيع</h2>
+    <p class="d">الفواتير الضريبية والمخزون والكاشير</p>
+    <ul><li>فواتير وعروض أسعار متوافقة مع الزكاة</li><li>نقطة بيع باللمس مع الورديات والمرتجع</li><li>المخزون والقوائم المالية والصيانة</li></ul>
+    <div class="sp"></div>
+    <a class="btn" id="acc" href="#">دخول المحاسبة</a>
+  </section>
+</main>
+<footer>
+  <div id="wa"></div>
+  <div>© <span id="y"></span> سهم الأمان للمراقبة الأمنية</div>
+</footer>
+<script>
+  // ===== الإعدادات: عدّلها هنا فقط =====
+  var HR_URL  = "https://viptu1979-maker.github.io/hudoorak-app-test/";
+  var ACC_URL = "https://viptu1979-maker.github.io/sahm-saas-test/";
+  var WHATSAPP = "0542143894";   // اكتب رقمك هنا، مثال: "05xxxxxxxx"
+
+  document.getElementById("y").textContent = new Date().getFullYear();
+  document.getElementById("acc").href = ACC_URL;
+  var inp = document.getElementById("code"), err = document.getElementById("err");
+  try { inp.value = localStorage.getItem("portalHrCode") || ""; } catch (e) {}
+  document.getElementById("hrf").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var c = inp.value.trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(c)) { err.textContent = "كود الشركة حروف إنجليزية صغيرة وأرقام وشرطة فقط"; return; }
+    try { localStorage.setItem("portalHrCode", c); } catch (e2) {}
+    location.href = HR_URL + "?c=" + encodeURIComponent(c);
+  });
+  inp.addEventListener("input", function () { err.textContent = ""; });
+  if (WHATSAPP) {
+    var p = WHATSAPP.replace(/\D/g, ""); if (p.indexOf("05") === 0) p = "966" + p.slice(1);
+    document.getElementById("wa").innerHTML = 'للاشتراك أو الاستفسار: <a href="https://wa.me/' + p + '?text=' + encodeURIComponent("مرحبًا، أرغب في الاشتراك في برامجكم") + '" target="_blank" rel="noopener">واتساب ' + WHATSAPP + '</a>';
+  }
+</script>
+</body>
+</html>

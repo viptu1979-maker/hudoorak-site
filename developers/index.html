@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>واجهة API للمطورين — حضورك والمحاسبة</title>
+<meta name="description" content="توثيق واجهة API لربط المتاجر والبرامج الخارجية ببرنامج المحاسبة من حضورك">
+<style>
+:root{--ink:#1d1a16;--mut:#6b6257;--line:#e6dfd4;--bg:#faf7f2;--card:#fff;--acc:#b5531c;--code:#1f1b17}
+*{box-sizing:border-box}body{margin:0;font:15px/1.75 "Segoe UI",Tahoma,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#2b2119;color:#fff;padding:36px 20px}header .w{max-width:960px;margin:auto}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.8}
+main{max-width:960px;margin:auto;padding:24px 20px 60px}h2{margin:36px 0 10px;font-size:21px;border-bottom:2px solid var(--line);padding-bottom:6px}h3{margin:22px 0 6px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+pre{direction:ltr;text-align:left;background:var(--code);color:#f3eadf;padding:14px 16px;border-radius:10px;overflow:auto;font:13px/1.6 Consolas,Menlo,monospace}
+code{direction:ltr;unicode-bidi:embed;font-family:Consolas,Menlo,monospace;font-size:13px;background:#f1ebe2;padding:1px 6px;border-radius:5px}pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}th{color:var(--mut);font-weight:600}
+.m{display:inline-block;min-width:52px;text-align:center;font:700 12px Consolas,monospace;border-radius:6px;padding:2px 6px;color:#fff;direction:ltr}.get{background:#2f7d4f}.post{background:#b5531c}
+.soon{display:inline-block;background:#efe7da;color:#7a6a55;border-radius:999px;padding:1px 10px;font-size:12px}
+a{color:var(--acc)}.note{border-inline-start:4px solid var(--acc);background:#fff6ef;padding:10px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>واجهة API للمطورين</h1><p>اربط متجرك الإلكتروني أو برنامجك الخاص بالبرنامج المحاسبي تلقائيًا — الإصدار v1</p></div></header>
+<main>
+
+<h2>البداية</h2>
+<div class="card">
+<p><b>الرابط الأساسي (Base URL):</b></p>
+<pre><code>https://europe-west1-sahm-saas-test.cloudfunctions.net/api/v1</code></pre>
+<p><b>المصادقة:</b> مدير المنشأة ينشئ المفتاح من البرنامج المحاسبي ← <b>الإعدادات</b> ← <b>مفاتيح API</b>، ثم يُرسل مع كل طلب:</p>
+<pre><code>Authorization: Bearer hk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+<ul>
+<li>كل مفتاح خاص بمنشأة واحدة، ويصل لبياناتها فقط.</li>
+<li>الصلاحيات: <code>read</code> (قراءة) أو <code>read + write</code> (قراءة وإنشاء طلبات وعملاء).</li>
+<li>الحد: 120 طلبًا في الدقيقة لكل مفتاح.</li>
+<li>كل الطلبات والردود بصيغة JSON، والتواريخ بصيغة <code>YYYY-MM-DD</code>، والمبالغ بالريال.</li>
+</ul>
+<p class="note">لا تضع المفتاح داخل كود يعمل في متصفح العميل أو تطبيق الجوال — استخدمه من الخادم (Backend) فقط.</p>
+</div>
+
+<h2>المسارات</h2>
+<div class="card"><table>
+<tr><th>الطريقة</th><th>المسار</th><th>الوصف</th></tr>
+<tr><td><span class="m get">GET</span></td><td><code>/me</code></td><td>اختبار المفتاح: اسم المنشأة والصلاحيات</td></tr>
+<tr><td><span class="m get">GET</span></td><td><code>/products</code></td><td>الأصناف (الاسم، SKU، السعر، الفئة)</td></tr>
+<tr><td><span class="m get">GET</span></td><td><code>/customers</code></td><td>العملاء</td></tr>
+<tr><td><span class="m post">POST</span></td><td><code>/customers</code></td><td>إضافة عميل</td></tr>
+<tr><td><span class="m get">GET</span></td><td><code>/invoices</code></td><td>الفواتير (مع فلترة بالتاريخ <code>?from=&amp;to=</code>)</td></tr>
+<tr><td><span class="m get">GET</span></td><td><code>/invoices/{id}</code></td><td>فاتورة واحدة</td></tr>
+<tr><td><span class="m post">POST</span></td><td><code>/orders</code></td><td>طلب من متجرك ← فاتورة مبيعات في المحاسبة</td></tr>
+</table>
+<p><b>التصفح (Pagination):</b> <code>?limit=50</code> (حتى 200). الرد فيه <code>next</code>؛ أرسله في الطلب التالي <code>?after=…</code> حتى يصبح <code>null</code>.</p>
+</div>
+
+<h2>اختبار المفتاح</h2>
+<pre><code>curl https://europe-west1-sahm-saas-test.cloudfunctions.net/api/v1/me \
+  -H "Authorization: Bearer hk_..."</code></pre>
+<pre><code>{ "tenant": { "id": "tmx4tfofk", "name": "test1" }, "key": "متجر سلة", "scopes": ["read","write"] }</code></pre>
+
+<h2>إنشاء فاتورة من طلب متجر</h2>
+<div class="card">
+<p>عند اكتمال أي طلب في متجرك أرسله هنا، فيُنشأ له فاتورة مبيعات برقم <code>WEB-0001</code>… وتظهر فورًا في البرنامج المحاسبي (الفواتير، المخزون، الضريبة، القيود).</p>
+<ul>
+<li><code>externalId</code> <b>إلزامي</b> — رقم الطلب عندك. إعادة إرسال نفس الطلب لا تكرر الفاتورة؛ تُرجع الفاتورة الموجودة (200).</li>
+<li>الأصناف تُربط بالمخزون عن طريق <code>sku</code> = «الرمز» في شاشة الأصناف. الصنف غير الموجود يُسجَّل بالاسم فقط.</li>
+<li><code>priceIncludesVat</code> افتراضيًا <code>true</code> (السعر شامل الضريبة). نسبة الضريبة من إعدادات المنشأة.</li>
+<li>العميل يُبحث عنه برقم الجوال، ويُنشأ تلقائيًا إن لم يوجد.</li>
+<li><code>payments</code>: طرق الدفع <code>cash</code> · <code>card</code> / <code>mada</code> · <code>transfer</code> · <code>online</code>. إن لم ترسلها تُعتبر الفاتورة مدفوعة بالكامل تحويلًا. للبيع الآجل أرسل <code>"payments": []</code>.</li>
+</ul>
+</div>
+<pre><code>curl -X POST https://europe-west1-sahm-saas-test.cloudfunctions.net/api/v1/orders \
+  -H "Authorization: Bearer hk_..." -H "Content-Type: application/json" \
+  -d '{
+    "source": "salla",
+    "externalId": "ORD-10045",
+    "date": "2026-12-01",
+    "customer": { "name": "محمد أحمد", "phone": "0555555555", "email": "m@example.com" },
+    "items": [
+      { "sku": "1001", "name": "كاميرا هيكفيجن", "qty": 2, "price": 115 },
+      { "sku": "1002", "name": "هارد 2TB", "qty": 1, "price": 230, "discount": 10 }
+    ],
+    "payments": [ { "method": "card", "amount": 450 } ],
+    "notes": "طلب من المتجر"
+  }'</code></pre>
+<pre><code>{ "created": true,
+  "invoice": { "id": "ext-…", "number": "WEB-0001", "date": "2026-12-01", "status": "issued",
+               "net": 391.30, "vat": 58.70, "total": 450, "paid": 450, "source": "salla", "externalId": "ORD-10045", … } }</code></pre>
+
+<h2>الأخطاء</h2>
+<div class="card"><table>
+<tr><th>الرمز</th><th>المعنى</th></tr>
+<tr><td><code>400 invalid</code></td><td>بيانات ناقصة أو غير صحيحة — التفاصيل في <code>message</code></td></tr>
+<tr><td><code>401 unauthorized</code></td><td>المفتاح غير موجود أو خاطئ أو ملغى</td></tr>
+<tr><td><code>403 forbidden</code></td><td>المفتاح بصلاحية قراءة فقط</td></tr>
+<tr><td><code>403 subscription_inactive</code></td><td>اشتراك المنشأة منتهٍ أو موقوف</td></tr>
+<tr><td><code>404 not_found</code></td><td>المسار أو الفاتورة غير موجودة</td></tr>
+<tr><td><code>429 rate_limited</code></td><td>تجاوزت 120 طلبًا في الدقيقة — أعد المحاولة بعد قليل</td></tr>
+</table>
+<pre><code>{ "error": { "code": "unauthorized", "message": "Invalid or revoked API key" } }</code></pre></div>
+
+<h2>قريبًا</h2>
+<div class="card">
+<p><span class="soon">قريبًا</span> <b>حضورك:</b> قراءة الموظفين والحضور والإجازات.</p>
+<p><span class="soon">قريبًا</span> <b>أجهزة البصمة:</b> ربط أجهزة ZKTeco وغيرها لإرسال الحضور مباشرة.</p>
+<p><span class="soon">قريبًا</span> <b>الفوترة الإلكترونية:</b> الربط مع منصة فاتورة (ZATCA) — المرحلة الثانية.</p>
+</div>
+
+<p style="color:var(--mut);margin-top:40px">للدعم الفني: واتساب <a href="https://wa.me/966542143894">0542143894</a> · <a href="https://hudoorakhr.com/app/">بوابة العملاء</a></p>
+</main>
+</body>
+</html>

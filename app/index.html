@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دخول العملاء — حضورك والمحاسبة</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://viptu1979-maker.github.io/sahm-saas-test/icon-192.png">
+<link rel="icon" href="https://acc.hudoorakhr.com/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* ===== عدّل هذه الروابط عند نقل البرنامجين للنسخة الرسمية ===== */
   :root{--bg:#f3f1ec;--panel:#fff;--ink:#141210;--muted:#6b645b;--line:#e2ddd4;--hr:#0f766e;--acc:#c2410c}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:32px 16px}
@@ -38,6 +39,7 @@
   <h1>بوابة العملاء</h1>
   <p>اختر البرنامج المشترك فيه. يمكن لمنشأتك الاشتراك في أحدهما أو في كليهما.</p>
 </header>
+
 <main class="cards">
   <section class="card" style="--c:var(--hr)">
     <div class="ic">👥</div>
@@ -51,6 +53,7 @@
       <button class="btn" type="submit">دخول حضورك</button>
     </form>
   </section>
+
   <section class="card" style="--c:var(--acc)">
     <div class="ic">📒</div>
     <h2>المحاسبة ونقطة البيع</h2>
@@ -60,15 +63,17 @@
     <a class="btn" id="acc" href="#">دخول المحاسبة</a>
   </section>
 </main>
+
 <footer>
   <div id="wa"></div>
   <div>© <span id="y"></span> سهم الأمان للمراقبة الأمنية</div>
 </footer>
+
 <script>
   // ===== الإعدادات: عدّلها هنا فقط =====
-  var HR_URL  = "https://viptu1979-maker.github.io/hudoorak-app-test/";
-  var ACC_URL = "https://viptu1979-maker.github.io/sahm-saas-test/";
-  var WHATSAPP = "0542143894";   // اكتب رقمك هنا، مثال: "05xxxxxxxx"
+  var HR_URL  = "https://hr.hudoorakhr.com/";    // رابط برنامج حضورك
+  var ACC_URL = "https://acc.hudoorakhr.com/";   // رابط برنامج المحاسبة
+  var WHATSAPP = "0542143894";                    // رقم واتساب للاستفسار والاشتراك
 
   document.getElementById("y").textContent = new Date().getFullYear();
   document.getElementById("acc").href = ACC_URL;

@@ -35,38 +35,51 @@
 </style>
 </head>
 <body>
+<script>
+/* ===== اللغات ===== */
+var I18N={
+ar:{_n:"العربية",_d:"rtl",title:"بوابة العملاء",sub:"اختر البرنامج المشترك فيه. يمكن لمنشأتك الاشتراك في أحدهما أو في كليهما.",hr_name:"حضورك",hr_d:"الموارد البشرية والحضور والانصراف",hr_l:["الحضور ببصمة الوجه والموقع","الرواتب والإجازات والسلف","الإنذارات والتنبيهات والوثائق"],code_lbl:"كود الشركة",code_ph:"مثال: cafe-yanbu",hr_btn:"دخول حضورك",acc_name:"المحاسبة ونقطة البيع",acc_d:"الفواتير الضريبية والمخزون والكاشير",acc_l:["فواتير وعروض أسعار متوافقة مع الزكاة","نقطة بيع باللمس مع الورديات والمرتجع","المخزون والقوائم المالية والصيانة"],acc_btn:"دخول المحاسبة",err_code:"كود الشركة حروف إنجليزية صغيرة وأرقام وشرطة فقط",wa_txt:"للاشتراك أو الاستفسار:",wa_msg:"مرحبًا، أرغب في الاشتراك في برامجكم",wa_w:"واتساب",rights:"سهم الأمان للمراقبة الأمنية",sw_btn:"تحدث مع سارة — المبيعات",sw_name:"سارة — مندوبة المبيعات",sw_sub:"نفعّل لك تجربة مجانية 14 يومًا في دقيقة",sw_ph:"اكتب رسالتك…",sw_send:"إرسال",sw_hi:"أهلًا وسهلًا 🌷 أنا سارة من سهم الأمان. أقدر أساعدك تختار البرنامج المناسب لمنشأتك (المحاسبة ونقطة البيع، أو حضورك للموارد البشرية) وأفعّل لك تجربة مجانية 14 يومًا. وش نشاط منشأتك؟",sw_err:"تعذّر الاتصال — تواصل معنا واتساب 0542143894"},
+en:{_n:"English",_d:"ltr",title:"Customer Portal",sub:"Choose the program you subscribe to. Your business can subscribe to one or both.",hr_name:"Hudoorak",hr_d:"HR, attendance and time tracking",hr_l:["Face-recognition and location check-in","Payroll, leave and salary advances","Warnings, alerts and documents"],code_lbl:"Company code",code_ph:"e.g. cafe-yanbu",hr_btn:"Open Hudoorak",acc_name:"Accounting & POS",acc_d:"Tax invoices, inventory and cashier",acc_l:["ZATCA-compliant invoices and quotations","Touch POS with shifts and returns","Inventory, financial statements and maintenance"],acc_btn:"Open Accounting",err_code:"Company code: lowercase English letters, numbers and hyphens only",wa_txt:"To subscribe or ask:",wa_msg:"Hello, I would like to subscribe to your programs",wa_w:"WhatsApp",rights:"Sahm Al-Aman Security Surveillance",sw_btn:"Chat with Sara — Sales",sw_name:"Sara — Sales Representative",sw_sub:"Get a free 14-day trial in one minute",sw_ph:"Type your message…",sw_send:"Send",sw_hi:"Welcome 🌷 I'm Sara from Sahm Al-Aman. I can help you choose the right program for your business (Accounting & POS, or Hudoorak HR) and activate a free 14-day trial. What does your business do?",sw_err:"Connection failed — contact us on WhatsApp 0542143894"},
+fr:{_n:"Français",_d:"ltr",title:"Portail clients",sub:"Choisissez le programme auquel vous êtes abonné. Votre entreprise peut s'abonner à l'un ou aux deux.",hr_name:"Hudoorak",hr_d:"RH, présence et pointage",hr_l:["Pointage par reconnaissance faciale et localisation","Paie, congés et avances","Avertissements, alertes et documents"],code_lbl:"Code de l'entreprise",code_ph:"ex. : cafe-yanbu",hr_btn:"Accéder à Hudoorak",acc_name:"Comptabilité et caisse",acc_d:"Factures fiscales, stock et caisse",acc_l:["Factures et devis conformes à la ZATCA","Caisse tactile avec sessions et retours","Stock, états financiers et maintenance"],acc_btn:"Accéder à la comptabilité",err_code:"Code : lettres minuscules, chiffres et tirets uniquement",wa_txt:"Pour s'abonner ou se renseigner :",wa_msg:"Bonjour, je souhaite m'abonner à vos programmes",wa_w:"WhatsApp",rights:"Sahm Al-Aman — Surveillance de sécurité",sw_btn:"Discuter avec Sara — Ventes",sw_name:"Sara — Commerciale",sw_sub:"Essai gratuit de 14 jours en une minute",sw_ph:"Écrivez votre message…",sw_send:"Envoyer",sw_hi:"Bienvenue 🌷 Je suis Sara de Sahm Al-Aman. Je peux vous aider à choisir le programme adapté (Comptabilité et caisse, ou Hudoorak RH) et activer un essai gratuit de 14 jours. Quelle est l'activité de votre entreprise ?",sw_err:"Échec de connexion — contactez-nous sur WhatsApp 0542143894"},
+ur:{_n:"اردو",_d:"rtl",title:"کسٹمر پورٹل",sub:"وہ پروگرام منتخب کریں جس کی آپ کی رکنیت ہے۔ آپ کا ادارہ ایک یا دونوں کی رکنیت لے سکتا ہے۔",hr_name:"حضورک",hr_d:"ایچ آر، حاضری اور وقت کی نگرانی",hr_l:["چہرے کی شناخت اور مقام کے ساتھ حاضری","تنخواہ، چھٹیاں اور ایڈوانس","انتباہات، الرٹس اور دستاویزات"],code_lbl:"کمپنی کوڈ",code_ph:"مثال: cafe-yanbu",hr_btn:"حضورک کھولیں",acc_name:"اکاؤنٹنگ اور پوائنٹ آف سیل",acc_d:"ٹیکس انوائس، اسٹاک اور کیشیئر",acc_l:["زکاۃ اتھارٹی کے مطابق انوائس اور کوٹیشن","شفٹ اور واپسی کے ساتھ ٹچ پی او ایس","اسٹاک، مالیاتی گوشوارے اور مینٹیننس"],acc_btn:"اکاؤنٹنگ کھولیں",err_code:"کمپنی کوڈ: صرف چھوٹے انگریزی حروف، اعداد اور ڈیش",wa_txt:"رکنیت یا معلومات کے لیے:",wa_msg:"السلام علیکم، میں آپ کے پروگرامز کی رکنیت لینا چاہتا ہوں",wa_w:"واٹس ایپ",rights:"سہم الامان سیکیورٹی سرویلنس",sw_btn:"سارہ سے بات کریں — سیلز",sw_name:"سارہ — سیلز نمائندہ",sw_sub:"ایک منٹ میں 14 دن کا مفت ٹرائل",sw_ph:"اپنا پیغام لکھیں…",sw_send:"بھیجیں",sw_hi:"خوش آمدید 🌷 میں سہم الامان سے سارہ ہوں۔ میں آپ کے کاروبار کے لیے صحیح پروگرام چننے میں مدد کر سکتی ہوں اور 14 دن کا مفت ٹرائل شروع کر سکتی ہوں۔ آپ کا کاروبار کیا ہے؟",sw_err:"رابطہ ناکام — واٹس ایپ 0542143894 پر رابطہ کریں"},
+hi:{_n:"हिन्दी",_d:"ltr",title:"ग्राहक पोर्टल",sub:"वह प्रोग्राम चुनें जिसकी आपकी सदस्यता है। आपका व्यवसाय एक या दोनों की सदस्यता ले सकता है।",hr_name:"हुदूरक",hr_d:"एचआर, उपस्थिति और समय प्रबंधन",hr_l:["चेहरा पहचान और लोकेशन से उपस्थिति","वेतन, छुट्टियाँ और एडवांस","चेतावनियाँ, अलर्ट और दस्तावेज़"],code_lbl:"कंपनी कोड",code_ph:"उदाहरण: cafe-yanbu",hr_btn:"हुदूरक खोलें",acc_name:"अकाउंटिंग और POS",acc_d:"टैक्स इनवॉइस, स्टॉक और कैशियर",acc_l:["ZATCA के अनुरूप इनवॉइस और कोटेशन","शिफ्ट और रिटर्न के साथ टच POS","स्टॉक, वित्तीय विवरण और मेंटेनेंस"],acc_btn:"अकाउंटिंग खोलें",err_code:"कंपनी कोड: केवल छोटे अंग्रेज़ी अक्षर, अंक और हाइफ़न",wa_txt:"सदस्यता या जानकारी के लिए:",wa_msg:"नमस्ते, मैं आपके प्रोग्राम की सदस्यता लेना चाहता हूँ",wa_w:"व्हाट्सएप",rights:"सहम अल-अमान सिक्योरिटी सर्विलांस",sw_btn:"सारा से बात करें — सेल्स",sw_name:"सारा — सेल्स प्रतिनिधि",sw_sub:"एक मिनट में 14 दिन का मुफ़्त ट्रायल",sw_ph:"अपना संदेश लिखें…",sw_send:"भेजें",sw_hi:"स्वागत है 🌷 मैं सहम अल-अमान से सारा हूँ। मैं आपके व्यवसाय के लिए सही प्रोग्राम चुनने और 14 दिन का मुफ़्त ट्रायल शुरू करने में मदद कर सकती हूँ। आपका व्यवसाय क्या है?",sw_err:"कनेक्शन विफल — व्हाट्सएप 0542143894 पर संपर्क करें"},
+bn:{_n:"বাংলা",_d:"ltr",title:"গ্রাহক পোর্টাল",sub:"যে প্রোগ্রামে আপনার সদস্যতা আছে সেটি বেছে নিন। আপনার প্রতিষ্ঠান একটি বা দুটিতেই সদস্য হতে পারে।",hr_name:"হুদূরাক",hr_d:"এইচআর, উপস্থিতি ও সময় ব্যবস্থাপনা",hr_l:["মুখ শনাক্তকরণ ও লোকেশন দিয়ে উপস্থিতি","বেতন, ছুটি ও অগ্রিম","সতর্কতা, অ্যালার্ট ও নথিপত্র"],code_lbl:"কোম্পানি কোড",code_ph:"উদাহরণ: cafe-yanbu",hr_btn:"হুদূরাক খুলুন",acc_name:"অ্যাকাউন্টিং ও POS",acc_d:"ট্যাক্স ইনভয়েস, স্টক ও ক্যাশিয়ার",acc_l:["ZATCA অনুযায়ী ইনভয়েস ও কোটেশন","শিফট ও রিটার্নসহ টাচ POS","স্টক, আর্থিক বিবরণী ও রক্ষণাবেক্ষণ"],acc_btn:"অ্যাকাউন্টিং খুলুন",err_code:"কোম্পানি কোড: শুধু ছোট ইংরেজি অক্ষর, সংখ্যা ও হাইফেন",wa_txt:"সদস্যতা বা জিজ্ঞাসার জন্য:",wa_msg:"হ্যালো, আমি আপনাদের প্রোগ্রামে সদস্য হতে চাই",wa_w:"হোয়াটসঅ্যাপ",rights:"সাহম আল-আমান সিকিউরিটি সার্ভেইল্যান্স",sw_btn:"সারার সাথে কথা বলুন — সেলস",sw_name:"সারা — সেলস প্রতিনিধি",sw_sub:"এক মিনিটে ১৪ দিনের ফ্রি ট্রায়াল",sw_ph:"আপনার বার্তা লিখুন…",sw_send:"পাঠান",sw_hi:"স্বাগতম 🌷 আমি সাহম আল-আমান থেকে সারা। আপনার ব্যবসার জন্য সঠিক প্রোগ্রাম বেছে নিতে এবং ১৪ দিনের ফ্রি ট্রায়াল চালু করতে সাহায্য করতে পারি। আপনার ব্যবসা কী?",sw_err:"সংযোগ ব্যর্থ — হোয়াটসঅ্যাপে যোগাযোগ করুন 0542143894"}};
+var LANG=(function(){var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],s;try{s=localStorage.getItem("lang")}catch(e){}var b=(navigator.language||"ar").slice(0,2);return I18N[q]?q:I18N[s]?s:I18N[b]?b:"ar"})();
+function T(k){return (I18N[LANG]||I18N.ar)[k]||I18N.ar[k]}
+</script>
+<div style="position:fixed;top:12px;left:12px;z-index:60"><select id="lang" aria-label="Language" style="font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"></select></div>
 <header>
-  <h1>بوابة العملاء</h1>
-  <p>اختر البرنامج المشترك فيه. يمكن لمنشأتك الاشتراك في أحدهما أو في كليهما.</p>
+  <h1 data-i="title">بوابة العملاء</h1>
+  <p data-i="sub">اختر البرنامج المشترك فيه. يمكن لمنشأتك الاشتراك في أحدهما أو في كليهما.</p>
 </header>
 
 <main class="cards">
   <section class="card" style="--c:var(--hr)">
     <div class="ic">👥</div>
-    <h2>حضورك</h2>
-    <p class="d">الموارد البشرية والحضور والانصراف</p>
-    <ul><li>الحضور ببصمة الوجه والموقع</li><li>الرواتب والإجازات والسلف</li><li>الإنذارات والتنبيهات والوثائق</li></ul>
+    <h2 data-i="hr_name">حضورك</h2>
+    <p class="d" data-i="hr_d">الموارد البشرية والحضور والانصراف</p>
+    <ul data-l="hr_l"></ul>
     <div class="sp"></div>
     <form id="hrf">
-      <label>كود الشركة<input id="code" placeholder="مثال: cafe-yanbu" autocomplete="organization" autocapitalize="off" spellcheck="false" required></label>
+      <label><span data-i="code_lbl">كود الشركة</span><input id="code" placeholder="مثال: cafe-yanbu" autocomplete="organization" autocapitalize="off" spellcheck="false" required></label>
       <p class="err" id="err"></p>
-      <button class="btn" type="submit">دخول حضورك</button>
+      <button class="btn" type="submit" data-i="hr_btn">دخول حضورك</button>
     </form>
   </section>
 
   <section class="card" style="--c:var(--acc)">
     <div class="ic">📒</div>
-    <h2>المحاسبة ونقطة البيع</h2>
-    <p class="d">الفواتير الضريبية والمخزون والكاشير</p>
-    <ul><li>فواتير وعروض أسعار متوافقة مع الزكاة</li><li>نقطة بيع باللمس مع الورديات والمرتجع</li><li>المخزون والقوائم المالية والصيانة</li></ul>
+    <h2 data-i="acc_name">المحاسبة ونقطة البيع</h2>
+    <p class="d" data-i="acc_d">الفواتير الضريبية والمخزون والكاشير</p>
+    <ul data-l="acc_l"></ul>
     <div class="sp"></div>
-    <a class="btn" id="acc" href="#">دخول المحاسبة</a>
+    <a class="btn" id="acc" href="#" data-i="acc_btn">دخول المحاسبة</a>
   </section>
 </main>
 
 <footer>
   <div id="wa"></div>
-  <div>© <span id="y"></span> سهم الأمان للمراقبة الأمنية</div>
+  <div>© <span id="y"></span> <span data-i="rights">سهم الأمان للمراقبة الأمنية</span></div>
 </footer>
 
 <script>
@@ -76,25 +89,31 @@
   var WHATSAPP = "0542143894";                    // رقم واتساب للاستفسار والاشتراك
 
   document.getElementById("y").textContent = new Date().getFullYear();
-  document.getElementById("acc").href = ACC_URL;
+  function applyLang(){var L=I18N[LANG];document.documentElement.lang=LANG;document.documentElement.dir=L._d;document.title=T("title");
+    [].forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=T(e.getAttribute("data-i"))});
+    [].forEach.call(document.querySelectorAll("[data-l]"),function(e){e.innerHTML=T(e.getAttribute("data-l")).map(function(x){return "<li>"+x+"</li>"}).join("")});
+    document.getElementById("code").placeholder=T("code_ph");document.getElementById("acc").href=ACC_URL+(LANG!=="ar"?"?lang="+LANG:"");}
+  var ls=document.getElementById("lang");Object.keys(I18N).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=I18N[k]._n;if(k===LANG)o.selected=true;ls.appendChild(o)});
+  ls.onchange=function(){LANG=ls.value;try{localStorage.setItem("lang",LANG)}catch(e){}location.reload()};
+  applyLang();
   var inp = document.getElementById("code"), err = document.getElementById("err");
   try { inp.value = localStorage.getItem("portalHrCode") || ""; } catch (e) {}
   document.getElementById("hrf").addEventListener("submit", function (e) {
     e.preventDefault();
     var c = inp.value.trim().toLowerCase();
-    if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(c)) { err.textContent = "كود الشركة حروف إنجليزية صغيرة وأرقام وشرطة فقط"; return; }
+    if (!/^[a-z0-9][a-z0-9-]{2,29}$/.test(c)) { err.textContent = T("err_code"); return; }
     try { localStorage.setItem("portalHrCode", c); } catch (e2) {}
-    location.href = HR_URL + "?c=" + encodeURIComponent(c);
+    location.href = HR_URL + "?c=" + encodeURIComponent(c) + (LANG !== "ar" ? "&lang=" + LANG : "");
   });
   inp.addEventListener("input", function () { err.textContent = ""; });
   if (WHATSAPP) {
     var p = WHATSAPP.replace(/\D/g, ""); if (p.indexOf("05") === 0) p = "966" + p.slice(1);
-    document.getElementById("wa").innerHTML = 'للاشتراك أو الاستفسار: <a href="https://wa.me/' + p + '?text=' + encodeURIComponent("مرحبًا، أرغب في الاشتراك في برامجكم") + '" target="_blank" rel="noopener">واتساب ' + WHATSAPP + '</a>';
+    document.getElementById("wa").innerHTML = T("wa_txt") + ' <a href="https://wa.me/' + p + '?text=' + encodeURIComponent(T("wa_msg")) + '" target="_blank" rel="noopener">' + T("wa_w") + ' ' + WHATSAPP + '</a>';
   }
 </script>
 <!-- مندوبة المبيعات الافتراضية -->
 <style>
-#sw-btn{position:fixed;bottom:20px;left:20px;z-index:50;display:flex;align-items:center;gap:10px;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;font:700 15px inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+#sw-btn{position:fixed;bottom:20px;inset-inline-start:auto;left:20px;z-index:50;display:flex;align-items:center;gap:10px;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;font:700 15px inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
 #sw-btn img{width:42px;height:42px;border-radius:50%;background:#fff}
 #sw-box{position:fixed;bottom:86px;left:20px;z-index:51;width:min(380px,calc(100vw - 30px));height:min(560px,calc(100vh - 110px));background:#fff;border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
 #sw-box.open{display:flex}
@@ -104,9 +123,9 @@
 .sw-r div{max-width:84%;padding:9px 12px;border-radius:14px;line-height:1.7;white-space:pre-wrap;font-size:14px}.sw-r.u div{background:#0f766e;color:#fff;border-end-start-radius:4px}.sw-r.a div{background:#fff;border:1px solid #e6e1d8;border-end-end-radius:4px}
 #sw-f{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}#sw-f textarea{flex:1;border:1px solid #ddd;border-radius:10px;padding:8px;font:inherit;resize:none;height:44px}#sw-f button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:0 16px;font:700 14px inherit;cursor:pointer}
 </style>
-<button id="sw-btn" type="button"><img alt="" id="sw-av"><span>تحدث مع سارة — المبيعات</span></button>
-<div id="sw-box" role="dialog" aria-label="مندوبة المبيعات"><div id="sw-h"><img alt="" id="sw-av2" style="width:44px;height:44px;border-radius:50%;background:#fff"><div><b>سارة — مندوبة المبيعات</b><small>نفعّل لك تجربة مجانية 14 يومًا في دقيقة</small></div><button type="button" id="sw-x" style="margin-inline-start:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
-<div id="sw-m"></div><form id="sw-f"><input name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><textarea id="sw-t" placeholder="اكتب رسالتك…" maxlength="2000"></textarea><button type="submit">إرسال</button></form></div>
+<button id="sw-btn" type="button"><img alt="" id="sw-av"><span data-i="sw_btn">تحدث مع سارة — المبيعات</span></button>
+<div id="sw-box" role="dialog" aria-label="مندوبة المبيعات"><div id="sw-h"><img alt="" id="sw-av2" style="width:44px;height:44px;border-radius:50%;background:#fff"><div><b data-i="sw_name">سارة — مندوبة المبيعات</b><small data-i="sw_sub">نفعّل لك تجربة مجانية 14 يومًا في دقيقة</small></div><button type="button" id="sw-x" style="margin-inline-start:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
+<div id="sw-m"></div><form id="sw-f"><input name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><textarea id="sw-t" placeholder="…" maxlength="2000"></textarea><button type="submit" data-i="sw_send">إرسال</button></form></div>
 <script>
 (function(){
   var API="https://europe-west1-sahm-saas-test.cloudfunctions.net/api/sales/chat";
@@ -118,13 +137,14 @@
   function add(r,x){var d=document.createElement("div");d.className="sw-r "+r;var i=document.createElement("div");i.textContent=x;d.appendChild(i);m.appendChild(d);m.scrollTop=m.scrollHeight;return i}
   function save(){try{localStorage.setItem("sw-h",JSON.stringify(hist.slice(-40)))}catch(e){}}
   hist.forEach(function(h){add(h[0],h[1])});
-  if(!hist.length){var w="أهلًا وسهلًا 🌷 أنا سارة من سهم الأمان. أقدر أساعدك تختار البرنامج المناسب لمنشأتك (المحاسبة ونقطة البيع، أو حضورك للموارد البشرية) وأفعّل لك تجربة مجانية 14 يومًا. وش نشاط منشأتك؟";add("a",w);hist.push(["a",w]);save()}
+  [].forEach.call(document.querySelectorAll("#sw-box [data-i],#sw-btn [data-i]"),function(e){e.textContent=T(e.getAttribute("data-i"))});t.placeholder=T("sw_ph");
+  if(!hist.length){var w=T("sw_hi");add("a",w);hist.push(["a",w]);save()}
   document.getElementById("sw-btn").onclick=function(){box.classList.toggle("open");if(box.classList.contains("open"))t.focus()};
   document.getElementById("sw-x").onclick=function(){box.classList.remove("open")};
   t.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
   f.onsubmit=function(e){e.preventDefault();var x=t.value.trim();if(!x||busy)return;busy=true;t.value="";add("u",x);hist.push(["u",x]);save();var wait=add("a","⏳ …");
-    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid:sid,text:x,hp:f.hp.value})}).then(function(r){return r.json()}).then(function(j){var y=j.reply||j.error||"تعذّر الاتصال";wait.textContent=y;hist.push(["a",y]);save()})
-    .catch(function(){wait.textContent="تعذّر الاتصال — تواصل معنا واتساب 0542143894"}).then(function(){busy=false;m.scrollTop=m.scrollHeight})};
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid:sid,text:x,hp:f.hp.value,lang:LANG})}).then(function(r){return r.json()}).then(function(j){var y=j.reply||j.error||"تعذّر الاتصال";wait.textContent=y;hist.push(["a",y]);save()})
+    .catch(function(){wait.textContent=T("sw_err")}).then(function(){busy=false;m.scrollTop=m.scrollHeight})};
 })();
 </script>
 

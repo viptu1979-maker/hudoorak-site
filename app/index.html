@@ -206,7 +206,7 @@ function pname(x){var t=tier(x);return t?P[x.prod]+" — "+P[t]:x.name}
 function moL(n){return n+" "+(n>10?P.month12:P.months)}
 function render(){var w=document.getElementById("p-cards");if(!w)return;var d=D.durs[S.dur]||D.durs[0];
   var L=D.plans.filter(function(x){return x.per==="m"&&x.price>0&&x.prod===S.prod&&!!x.office===S.off});
-  w.innerHTML=L.map(function(x,i){var t=tier(x),tot=x.price*d[1],fl=(x.feat||[]).filter(function(k){return ACCF.indexOf(k)>=0}),hf=x.hr?(x.hr.feat||HRF):[],li=[];
+  w.innerHTML=L.map(function(x,i){var t=tier(x),tot=x.price*d[1],fl=(x.feat||[]).filter(function(k){return ACCF.indexOf(k)>=0&&k!=="reports"}),hf=(x.hr?(x.hr.feat||HRF):[]).filter(function(k){return k!=="reports"}),li=[];
     if(x.prod!=="hr")li.push("<b>"+(x.users||P.unl)+"</b> "+P.users);
     if(x.hr){li.push("<b>"+(x.hr.maxEmp||P.unl)+"</b> "+P.emp);li.push("<b>"+(x.hr.maxUsers||P.unl)+"</b> "+P.hu)}
     if(x.office)li.push("🤖 <b>"+(x.aiq||P.unl)+"</b> "+P.docs);

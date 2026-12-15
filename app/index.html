@@ -204,7 +204,7 @@ function pmon(x){return x.per==="e"?Math.max(+x.min||0,S.emp*(+x.price||0))+Math
 function f2(n){return (Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})}
 function tier(x){var m=String(x.id||"").match(/-(basic|pro|full)(-ai)?$/);return m?m[1]:null}
 function pname(x){var t=tier(x);return t?P[x.prod]+" — "+P[t]:x.per==="e"?P[x.prod||"hr"]:x.name}
-function moL(n){return n+" "+(n>10?P.month12:P.months)}
+function moL(n){if(LI===0){if(n===1)return "شهر";if(n===2)return "شهران"}return n+" "+(n>10?P.month12:P.months)}
 function render(){var w=document.getElementById("p-cards");if(!w)return;var d=D.durs[S.dur]||D.durs[0];
   var L=D.plans.filter(function(x){return (x.per==="m"||x.per==="e")&&x.price>0&&x.prod===S.prod&&!!x.office===S.off});
   w.innerHTML=L.map(function(x,i){var t=tier(x),E=x.per==="e",tot=pmon(x)*d[1],fl=(x.feat||[]).filter(function(k){return ACCF.indexOf(k)>=0&&k!=="reports"}),hf=(x.hr?(x.hr.feat||HRF):[]).filter(function(k){return k!=="reports"}),li=[];
